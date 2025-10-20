@@ -98,3 +98,5 @@ Below is the execution flow as seen in the Airflow UI:
 5. Query results from Athena
 
 ---
+
+If you have any questions about the code or suggestions for improvement, feel free to ask me 😊
