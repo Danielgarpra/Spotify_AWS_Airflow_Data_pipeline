@@ -83,7 +83,7 @@ def lambda_handler(event, context):
         #Checking the time of data processing
         end_time = time.time()
         elapsed_time = end_time - start_time
-        print(f"⏱️ Lambda execution time: {elapsed_time:.2f} seconds")
+        print(f"Lambda execution time: {elapsed_time:.2f} seconds")
 
         print(f"Writing to {output_path}")
         
