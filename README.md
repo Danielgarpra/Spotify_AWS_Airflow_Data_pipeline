@@ -18,31 +18,13 @@ This pipeline runs on a **monthly schedule**:
 
 ## 🏗️ **Architecture Diagram**
 
-### PNG Diagram (recommended for GitHub)
+### PNG Diagram
 ![Architecture Diagram](assets/architecture.png)
 
-### ASCII fallback (for text-only viewers)
-
-Spotify API
-│
-▼
-EC2 (Airflow, Monthly Trigger)
-│
-▼
-S3 Raw Zone ──► S3 Event Trigger ──► Lambda ETL
-│
-▼
-S3 Processed Zone
-│
-▼
-Glue Data Catalog
-│
-▼
-Athena
 
 ---
 
-## 🧰 **AWS Services Used**
+## 🧰 **Services Used**
 
 | Service | Purpose |
 |---------|---------|
@@ -65,18 +47,15 @@ Spotify API → Airflow (EC2) → S3 Raw → Lambda ETL → S3 Processed → Glu
 
 ## 📁 **Folder Structure**
 
-spotify-aws-data-pipeline/
-│
-├── airflow/
-│ ├── spotify_top_tracks_dag.py
-│ └── spotify_utils.py
-│
-├── token_spotify.py ← (script used once for refresh token)
-│
-├── assets/
-│ ├── architecture.png
-│ └── airflow_dag_view.png
-└── README.md
+- **spotify-aws-data-pipeline/**
+  - **airflow/**
+    - `spotify_top_tracks_dag.py`
+    - `spotify_utils.py`
+  - `token_spotify.py` ← (script used once for refresh token)
+  - **assets/**
+    - `architecture.png`
+    - `airflow_dag_view.png`
+  - `README.md`
 
 
 ---
@@ -119,18 +98,3 @@ Below is the execution flow as seen in the Airflow UI:
 5. Query results from Athena
 
 ---
-
-## 🚧 **Future Improvements**
-- Add CI/CD with GitHub Actions
-- Create Quality Checks with AWS Deequ or Great Expectations
-- Add a Data Quality step in Airflow
-- Connect processed data to QuickSight or Power BI dashboards
-
----
-
-## 📄 **License**
-MIT License
-
----
-
-### ✅ *Pipeline ready for cloud-scale analytics.*
